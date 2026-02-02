@@ -1,8 +1,10 @@
 """Agent entity - represents a worker in the warehouse."""
 
-from typing import Callable, List, Optional
-from waresim.simulation.task import Task
+from typing import Callable, List, Optional, TYPE_CHECKING
 from waresim.domain.location import Location
+
+if TYPE_CHECKING:
+    from waresim.simulation.task import Task
 
 
 class Agent:
@@ -27,15 +29,15 @@ class Agent:
         self.location = location  # (x, y) tuple
         self.speed = speed
         self.capacity = capacity
-        self.assigned_tasks: List[Task] = []
-        self.completed_tasks: List[Task] = []
+        self.assigned_tasks: List["Task"] = []
+        self.completed_tasks: List["Task"] = []
         self.total_distance = 0.0
 
     def __repr__(self) -> str:
         """String representation of agent."""
         return f"Agent(id={self.id!r}, location={self.location}, speed={self.speed})"
 
-    def assign_task(self, task: Task) -> None:
+    def assign_task(self, task: "Task") -> None:
         """Assign a task to this agent.
 
         Args:
@@ -44,7 +46,7 @@ class Agent:
         if len(self.assigned_tasks) < self.capacity:
             self.assigned_tasks.append(task)
 
-    def pick_next_task(self, available_tasks: List[Task], strategy: Callable = None) -> Optional[Task]:
+    def pick_next_task(self, available_tasks: List["Task"], strategy: Callable = None) -> Optional["Task"]:
         """Pick the next task using the given strategy.
 
         Args:
@@ -80,7 +82,7 @@ class Agent:
         self.total_distance += distance
         return distance
 
-    def complete_task(self, task: Task) -> None:
+    def complete_task(self, task: "Task") -> None:
         """Mark a task as completed.
 
         Args:
